@@ -1,7 +1,7 @@
 /* Reset some default styles */
 body, h1, ul {
     margin: 0;
-    padding: 0;
+    padding: 0;    
 }
 
 /* Set a background color */
@@ -46,6 +46,9 @@ body {
     width: 100vw;
     align-items: center;
     justify-content: center;
+    /*height: 100vh; */
+    margin: 0 auto;              /* Optional: center block element horizontally */
+    box-sizing: border-box;      /* Include padding/border in size */
 }
 .product-list {
     display: flex;
@@ -111,6 +114,13 @@ body {
     background-color: #c0392b;
 }
 
+.product-button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 /* Pseudo-elements - Sale badge */
 .product-card::before {
     content: "SALE";
@@ -163,15 +173,44 @@ body {
 .cart{
     color: white;
     display: flex;
+    position: relative;  /* Add this */
+    align-items: center; /* vertically center content */
 }
 .cart_quantity_count{
-    margin-top: 16px;
-    /* background-color: red; */
-    margin-left: 27px;
+    margin-top: -34px;
+    /*  background-color: red; 
+    margin-left: 27px;*/
     position: absolute;
     font-size: 29px;
-
+    /*top: 0;
+    right: 0;*/
+    border-radius: 50%;
+    padding: 2px 10px;    
+    /*font-weight: bold;
+    line-height: 1;
+    margin: 0;*/
+    transform: translate(50%, -50%);
+    pointer-events: none;
 }
+
+.cart-icon-container {
+    position: relative;
+    display: inline-block;
+  }
+
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 4px 7px;
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none; /* So clicks pass through to the cart icon */
+  }
+
 .plantname_heading{
    display: flex;
    align-items: center;
